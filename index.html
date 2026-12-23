@@ -1,0 +1,1910 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>JP | All Star Birthday · 20</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+    --gold: #e9bd59;
+    --gold-light: #fff0b0;
+    --gold-dark: #986b23;
+    --black: #080808;
+    --blue: #17458b;
+    --purple: #552583;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Montserrat', sans-serif;
+    color: white;
+    background: var(--black);
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+}
+
+/* =====================================
+   FONDO DE ESTADIO
+===================================== */
+
+.stadium-background {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 50% 0%, #72501d45, transparent 55%),
+        radial-gradient(ellipse at 0% 50%, #17315c35, transparent 50%),
+        radial-gradient(ellipse at 100% 50%, #55258325, transparent 50%),
+        #080808;
+}
+
+.stadium-background::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: .22;
+    background:
+        linear-gradient(90deg, transparent 49.8%, #d8b45b 50%, transparent 50.2%),
+        linear-gradient(0deg, transparent 49.8%, #d8b45b 50%, transparent 50.2%);
+    background-size: 100% 100%;
+}
+
+.stadium-background::after {
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    border: 1px solid #d8b45b16;
+    border-radius: 50%;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow:
+        0 0 0 60px #d8b45b08,
+        0 0 0 120px #d8b45b05;
+}
+
+/* Luces del estadio */
+
+.stadium-light {
+    position: fixed;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: -1;
+    opacity: .12;
+    filter: blur(35px);
+}
+
+.light-left {
+    top: -100px;
+    left: -100px;
+    background: #e9bd59;
+}
+
+.light-right {
+    top: -100px;
+    right: -100px;
+    background: #fff0b0;
+}
+
+/* =====================================
+   INTRO
+===================================== */
+
+.intro {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    position: relative;
+    transition: opacity 1s ease;
+}
+
+.intro-title {
+    font-family: 'Cinzel', serif;
+    color: var(--gold);
+    letter-spacing: 5px;
+    font-size: 13px;
+    text-align: center;
+    margin-bottom: 45px;
+    text-shadow: 0 0 20px #d8b45b55;
+}
+
+.intro-subtitle {
+    color: #a99b7b;
+    font-size: 9px;
+    letter-spacing: 4px;
+    margin-top: -30px;
+    margin-bottom: 35px;
+}
+
+.stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 55px;
+}
+
+/* =====================================
+   SOBRE
+===================================== */
+
+.envelope {
+    width: 290px;
+    height: 195px;
+    position: relative;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    filter: drop-shadow(0 20px 20px #000);
+    transition: transform .3s ease;
+    perspective: 800px;
+}
+
+.envelope:hover {
+    transform: translateY(-7px);
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    background: #171717;
+    border: 2px solid #c5a04b;
+    border-radius: 7px;
+}
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, #252525, #090909);
+    clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+    border: 1px solid #c5a04b;
+}
+
+.envelope-flap {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, #333, #090909);
+    clip-path: polygon(0 0, 100% 0, 50% 62%);
+    transform-origin: top;
+    transition: transform .8s ease;
+    z-index: 2;
+}
+
+.seal {
+    position: absolute;
+    top: 58%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle, #42351b, #100e09);
+    border: 2px solid #e0bd68;
+    color: #f3d47c;
+    font-family: 'Cinzel', serif;
+    font-size: 25px;
+    font-weight: 800;
+    box-shadow: 0 0 18px #d4ad4b55;
+    transition: opacity .3s;
+    z-index: 3;
+}
+
+.envelope.opened .envelope-flap {
+    transform: rotateX(180deg);
+}
+
+.envelope.opened .seal {
+    opacity: 0;
+}
+
+/* =====================================
+   BALÓN
+===================================== */
+
+.basketball {
+    width: 145px;
+    height: 145px;
+    border-radius: 50%;
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(circle at 30% 25%, #f5d984, #bd9130 55%, #614516);
+    border: 4px solid #080808;
+    box-shadow:
+        inset -12px -15px 20px #0009,
+        inset 8px 8px 15px #fff4,
+        0 20px 30px #000b;
+    animation: float 3s ease-in-out infinite;
+}
+
+.ball-line {
+    position: absolute;
+    background: #111;
+}
+
+.line-one {
+    width: 100%;
+    height: 6px;
+    top: 48%;
+    transform: rotate(-45deg);
+}
+
+.line-two {
+    height: 120%;
+    width: 6px;
+    left: 47%;
+    top: -10%;
+    transform: rotate(-90deg);
+}
+
+.line-three {
+    width: 120%;
+    height: 6px;
+    top: 48%;
+    left: -10%;
+    transform: rotate(90deg);
+}
+
+.line-four {
+    width: 120%;
+    height: 6px;
+    top: 48%;
+    left: -10%;
+    transform: rotate(-135deg);
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(-4deg);
+    }
+    50% {
+        transform: translateY(-12px) rotate(4deg);
+    }
+}
+
+.instruction {
+    margin-top: 40px;
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-align: center;
+    animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+    50% { opacity: .4; }
+}
+
+/* =====================================
+   GIF
+===================================== */
+
+.gif-container {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: #050505;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.gif-container::before {
+    content: "GET READY";
+    position: absolute;
+    top: 9%;
+    font-family: 'Cinzel', serif;
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 7px;
+    animation: pulse 1.5s infinite;
+}
+
+.gif-container img {
+    max-width: 90%;
+    max-height: 80vh;
+    object-fit: contain;
+    border-radius: 10px;
+    box-shadow: 0 0 40px #c9a34b44;
+}
+
+/* =====================================
+   BOTÓN DE MÚSICA
+===================================== */
+
+.music-control {
+    display: none;
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 17px;
+    border: 1px solid var(--gold);
+    border-radius: 30px;
+    background: linear-gradient(135deg, #292015, #080808);
+    color: #f3d47c;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 0 20px #d8b45b35;
+    transition: .3s ease;
+}
+
+.music-control:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px #d8b45b80;
+}
+
+.music-bars {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    height: 16px;
+}
+
+.music-bars span {
+    width: 3px;
+    height: 5px;
+    border-radius: 5px;
+    background: var(--gold);
+}
+
+.music-control.playing .music-bars span {
+    animation: equalizer .6s ease-in-out infinite alternate;
+}
+
+.music-bars span:nth-child(2) {
+    animation-delay: .15s;
+}
+
+.music-bars span:nth-child(3) {
+    animation-delay: .3s;
+}
+
+.music-bars span:nth-child(4) {
+    animation-delay: .1s;
+}
+
+@keyframes equalizer {
+    from { height: 4px; }
+    to { height: 15px; }
+}
+
+/* =====================================
+   TRANSICIÓN DEL BALÓN
+===================================== */
+
+.transition-ball {
+    position: fixed;
+    z-index: 20;
+    left: -90px;
+    top: 50%;
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    opacity: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at 30% 25%, #f5d984, #bd9130 60%, #614516);
+    border: 3px solid #17100a;
+    box-shadow: 0 0 25px #e9bd5966;
+}
+
+.transition-ball::before,
+.transition-ball::after {
+    content: "";
+    position: absolute;
+    background: #21170b;
+}
+
+.transition-ball::before {
+    width: 100%;
+    height: 4px;
+    top: 48%;
+    left: 0;
+    transform: rotate(45deg);
+}
+
+.transition-ball::after {
+    width: 4px;
+    height: 100%;
+    top: 0;
+    left: 48%;
+}
+
+.transition-ball.animate {
+    animation: ballShot 1.2s cubic-bezier(.3, .1, .6, 1) forwards;
+}
+
+@keyframes ballShot {
+    0% {
+        opacity: 0;
+        transform: translateX(0) translateY(0) rotate(0) scale(.5);
+    }
+    15% { opacity: 1; }
+    50% {
+        transform: translateX(55vw) translateY(-100px) rotate(360deg) scale(1.2);
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(115vw) translateY(80px) rotate(800deg) scale(.5);
+    }
+}
+
+/* =====================================
+   INVITACIÓN
+===================================== */
+
+.invitation {
+    display: none;
+    min-height: 100vh;
+    align-items: center;
+    justify-content: center;
+    padding: 45px 18px;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 50% 10%, #46351b 0%, transparent 40%),
+        linear-gradient(145deg, #111, #050505);
+    opacity: 0;
+    transition: opacity 1.5s ease;
+}
+
+/* Cancha decorativa */
+
+.court-lines {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    opacity: .14;
+}
+
+.court-lines::before {
+    content: "";
+    position: absolute;
+    width: min(700px, 95vw);
+    height: 300px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.court-lines::after {
+    content: "";
+    position: absolute;
+    width: 2px;
+    height: 100%;
+    background: var(--gold);
+    left: 50%;
+    top: 0;
+}
+
+/* Partículas */
+
+.particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--gold-light);
+    box-shadow: 0 0 9px var(--gold);
+    opacity: 0;
+    animation: particleRise 6s linear infinite;
+}
+
+.particle:nth-child(1) { left: 8%; bottom: 5%; animation-delay: 0s; }
+.particle:nth-child(2) { left: 20%; bottom: 15%; animation-delay: 1.2s; }
+.particle:nth-child(3) { left: 35%; bottom: 3%; animation-delay: 2.4s; }
+.particle:nth-child(4) { left: 48%; bottom: 10%; animation-delay: .7s; }
+.particle:nth-child(5) { left: 65%; bottom: 8%; animation-delay: 3s; }
+.particle:nth-child(6) { left: 78%; bottom: 4%; animation-delay: 1.8s; }
+.particle:nth-child(7) { left: 90%; bottom: 15%; animation-delay: 2.8s; }
+.particle:nth-child(8) { left: 55%; bottom: 0%; animation-delay: 4s; }
+
+@keyframes particleRise {
+    0% {
+        opacity: 0;
+        transform: translateY(0) scale(.5);
+    }
+    15% { opacity: .7; }
+    80% { opacity: .3; }
+    100% {
+        opacity: 0;
+        transform: translateY(-65vh) scale(1.3);
+    }
+}
+
+/* =====================================
+   TARJETA
+===================================== */
+
+.invitation-card {
+    width: 100%;
+    max-width: 650px;
+    padding: 35px 30px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    z-index: 2;
+    background: linear-gradient(145deg, #202020, #090909);
+    border: 2px solid #bd913f;
+    box-shadow: 0 20px 80px #000, 0 0 45px #d8b45b14;
+    border-radius: 12px;
+    opacity: 0;
+    transform: scale(.75) translateY(70px);
+    transition:
+        opacity 1.3s ease,
+        transform 1.3s cubic-bezier(.16, 1, .3, 1);
+}
+
+.invitation.show {
+    opacity: 1;
+}
+
+.invitation.show .invitation-card {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+}
+
+.invitation-card::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 1px solid #d8b45b45;
+    border-radius: 7px;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.invitation-card::after {
+    content: "";
+    position: absolute;
+    top: -100%;
+    left: -70%;
+    width: 50%;
+    height: 300%;
+    transform: rotate(35deg);
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #ffffff15,
+        #f7d77a55,
+        #ffffff15,
+        transparent
+    );
+    pointer-events: none;
+    z-index: 4;
+}
+
+.invitation.show .invitation-card::after {
+    animation: goldenSweep 2s ease 1s forwards;
+}
+
+@keyframes goldenSweep {
+    from { left: -70%; }
+    to { left: 150%; }
+}
+
+.gold-line {
+    height: 3px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #e9bd59,
+        #fff0b0,
+        #e9bd59,
+        transparent
+    );
+}
+
+/* =====================================
+   MARCADOR
+===================================== */
+
+.scoreboard {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin: 22px auto 5px;
+    padding: 14px 10px;
+    max-width: 400px;
+    border: 1px solid #d8b45b45;
+    background: linear-gradient(90deg, #111, #292015, #111);
+    border-radius: 7px;
+}
+
+.score-team {
+    flex: 1;
+    color: #d4c49b;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.score-number {
+    font-family: 'Cinzel', serif;
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--gold);
+    text-shadow: 0 0 16px #d8b45b70;
+}
+
+.score-vs {
+    color: #fff;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.score-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    margin-top: 10px;
+    color: #bda976;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.status-light {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #e9bd59;
+    box-shadow: 0 0 10px #e9bd59;
+    animation: pulse 1.5s infinite;
+}
+
+/* =====================================
+   TEXTOS
+===================================== */
+
+.nba-label {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 8px 18px;
+    border: 1px solid var(--gold);
+    color: #e6c36b;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 4px;
+}
+
+.eyebrow {
+    color: #c9a45b;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-top: 25px;
+}
+
+.monogram {
+    font-family: 'Cinzel', serif;
+    font-size: 95px;
+    font-weight: 800;
+    line-height: 1.1;
+    color: #edc96e;
+    margin-top: 12px;
+    text-shadow: 0 0 25px #d8a74350;
+}
+
+h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 37px;
+    color: white;
+    margin: 12px 0;
+}
+
+.subtitle {
+    color: #d7d0c1;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+/* =====================================
+   CAMISETAS
+===================================== */
+
+.players-title {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 4px;
+    font-weight: 800;
+    margin: 30px 0 20px;
+}
+
+.players {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 30px;
+    margin: 25px auto 30px;
+    max-width: 500px;
+}
+
+.player {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 50%;
+    min-width: 0;
+}
+
+.jersey-wrap {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    perspective: 900px;
+}
+
+.jersey-svg {
+    width: 100%;
+    max-width: 205px;
+    height: auto;
+    overflow: visible;
+    filter: drop-shadow(0 13px 12px #0009);
+    transform-origin: 50% 50%;
+}
+
+.jersey-curry {
+    animation: curryFloat 4s ease-in-out infinite;
+}
+
+.jersey-shaq {
+    animation: shaqFloat 4s ease-in-out infinite .5s;
+}
+
+@keyframes curryFloat {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-11px) rotate(2deg); }
+}
+
+@keyframes shaqFloat {
+    0%, 100% { transform: translateY(-4px) rotate(2deg); }
+    50% { transform: translateY(9px) rotate(-2deg); }
+}
+
+.player-name {
+    color: white;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    margin-top: 12px;
+}
+
+.player-team {
+    color: #b9a77f;
+    font-size: 9px;
+    letter-spacing: 1px;
+    margin-top: 5px;
+}
+
+/* =====================================
+   FRASE
+===================================== */
+
+.basketball-message {
+    margin: 25px 0;
+    padding: 18px 12px;
+    border-top: 1px solid #80632f;
+    border-bottom: 1px solid #80632f;
+    color: #e9c66e;
+    font-family: 'Cinzel', serif;
+    font-size: 15px;
+    letter-spacing: 1px;
+    line-height: 1.7;
+}
+
+/* =====================================
+   INFORMACIÓN
+===================================== */
+
+.details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.detail {
+    padding: 18px 10px;
+    background: #ffffff08;
+    border: 1px solid #ffffff18;
+    border-radius: 7px;
+    transition: border-color .3s, transform .3s, background .3s;
+}
+
+.detail:hover {
+    border-color: #d8b45b80;
+    background: #d8b45b0b;
+    transform: translateY(-3px);
+}
+
+.detail:last-child {
+    grid-column: 1 / -1;
+}
+
+.detail-icon {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.detail-label {
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.detail-value {
+    color: white;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* =====================================
+   BOTONES
+===================================== */
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+}
+
+.buttons a {
+    text-decoration: none;
+    background: linear-gradient(135deg, #f0d88d, #b58a34);
+    color: #17130b;
+    padding: 14px 23px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    border-radius: 5px;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.buttons a:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px #d8b45b40;
+}
+
+.closing {
+    color: #e5c36c;
+    font-family: 'Cinzel', serif;
+    font-size: 25px;
+    margin: 30px 0 20px;
+    text-shadow: 0 0 18px #d8b45b30;
+}
+
+.footer-text {
+    color: #8f846b;
+    font-size: 9px;
+    letter-spacing: 2px;
+    line-height: 1.8;
+    margin: 18px 0;
+}
+
+/* =====================================
+   ANIMACIONES DE ENTRADA
+===================================== */
+
+.invitation.show .scoreboard {
+    animation: riseIn .8s ease .7s both;
+}
+
+.invitation.show .score-status {
+    animation: riseIn .7s ease .9s both;
+}
+
+.invitation.show .nba-label {
+    animation: riseIn .8s ease 1s both;
+}
+
+.invitation.show .eyebrow {
+    animation: riseIn .8s ease 1.3s both;
+}
+
+.invitation.show .monogram {
+    animation: epicTitle 1.2s cubic-bezier(.16, 1, .3, 1) 1.5s both;
+}
+
+.invitation.show h1 {
+    animation: riseIn .8s ease 2s both;
+}
+
+.invitation.show .subtitle {
+    animation: riseIn .8s ease 2.3s both;
+}
+
+@keyframes riseIn {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes epicTitle {
+    0% {
+        opacity: 0;
+        transform: scale(.4);
+        letter-spacing: 15px;
+        filter: blur(8px);
+        text-shadow: 0 0 0 transparent;
+    }
+    70% {
+        opacity: 1;
+        transform: scale(1.08);
+        filter: blur(0);
+        text-shadow: 0 0 35px #e9bd59;
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+        letter-spacing: normal;
+        filter: blur(0);
+        text-shadow: 0 0 25px #d8a74380;
+    }
+}
+
+.invitation.show .players-title {
+    animation: riseIn .8s ease 2.7s both;
+}
+
+.invitation.show .player:first-child {
+    animation: curryEntrance 1.2s cubic-bezier(.16, 1, .3, 1) 3s both;
+}
+
+.invitation.show .player:last-child {
+    animation: shaqEntrance 1.2s cubic-bezier(.16, 1, .3, 1) 3.3s both;
+}
+
+@keyframes curryEntrance {
+    from {
+        opacity: 0;
+        transform: translateX(-100px) rotate(-12deg) scale(.7);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) rotate(0) scale(1);
+    }
+}
+
+@keyframes shaqEntrance {
+    from {
+        opacity: 0;
+        transform: translateX(100px) rotate(12deg) scale(.7);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) rotate(0) scale(1);
+    }
+}
+
+.invitation.show .basketball-message {
+    animation: riseIn .8s ease 3.8s both;
+}
+
+.invitation.show .details {
+    animation: riseIn 1s ease 4.2s both;
+}
+
+.invitation.show .buttons {
+    animation: riseIn .8s ease 4.8s both;
+}
+
+.invitation.show .closing {
+    animation: epicTitle 1s ease 5.2s both;
+}
+
+.invitation.show .footer-text {
+    animation: riseIn .8s ease 5.5s both;
+}
+
+/* Destello decorativo */
+
+.invitation::after {
+    content: "✦";
+    position: absolute;
+    top: 15%;
+    left: 8%;
+    font-size: 30px;
+    color: var(--gold);
+    text-shadow: 0 0 20px var(--gold);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.invitation.show::after {
+    animation: starFlash 2.5s ease 1.5s infinite;
+}
+
+@keyframes starFlash {
+    0%, 100% {
+        opacity: 0;
+        transform: scale(.5) rotate(0);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.4) rotate(90deg);
+    }
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 600px) {
+
+    .stage {
+        flex-direction: column;
+        gap: 35px;
+    }
+
+    .basketball {
+        width: 105px;
+        height: 105px;
+    }
+
+    .envelope {
+        width: 250px;
+        height: 168px;
+    }
+
+    .intro-title {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+
+    .intro-subtitle {
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
+    .invitation {
+        padding: 18px 10px;
+        align-items: flex-start;
+    }
+
+    .invitation-card {
+        padding: 25px 14px;
+    }
+
+    .monogram {
+        font-size: 72px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    .subtitle {
+        font-size: 12px;
+    }
+
+    .players {
+        gap: 8px;
+        margin: 20px auto;
+    }
+
+    .jersey-svg {
+        max-width: 165px;
+    }
+
+    .player-name {
+        font-size: 10px;
+    }
+
+    .player-team {
+        font-size: 8px;
+    }
+
+    .basketball-message {
+        font-size: 12px;
+        padding: 14px 8px;
+    }
+
+    .detail {
+        padding: 15px 7px;
+    }
+
+    .detail-label {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .detail-value {
+        font-size: 11px;
+    }
+
+    .buttons {
+        gap: 8px;
+    }
+
+    .buttons a {
+        padding: 13px 12px;
+        font-size: 10px;
+    }
+
+    .closing {
+        font-size: 21px;
+    }
+
+    .music-control {
+        top: 12px;
+        right: 12px;
+        padding: 10px 13px;
+        font-size: 9px;
+    }
+
+    .score-number {
+        font-size: 26px;
+    }
+
+    .score-team {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+}
+
+@media (max-width: 360px) {
+
+    .jersey-svg {
+        max-width: 140px;
+    }
+
+    .invitation-card {
+        padding: 22px 10px;
+    }
+
+    .monogram {
+        font-size: 62px;
+    }
+
+    .scoreboard {
+        gap: 8px;
+    }
+}
+
+/* =====================================
+   MENOS MOVIMIENTO
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+
+    .invitation.show,
+    .invitation.show .invitation-card {
+        opacity: 1;
+        transform: none;
+    }
+
+    .particle,
+    .transition-ball {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- FONDO -->
+
+<div class="stadium-background"></div>
+<div class="stadium-light light-left"></div>
+<div class="stadium-light light-right"></div>
+
+<!-- =====================================
+     PANTALLA INICIAL
+===================================== -->
+
+<section class="intro" id="intro">
+
+    <div class="intro-title">
+        UNA INVITACIÓN ESPECIAL
+    </div>
+
+    <div class="intro-subtitle">
+        THE NEXT LEGEND · 2026
+    </div>
+
+    <div class="stage">
+
+        <button class="envelope" id="envelope" aria-label="Abrir invitación">
+
+            <div class="envelope-back"></div>
+            <div class="envelope-flap"></div>
+            <div class="envelope-front"></div>
+            <div class="seal">JP</div>
+
+        </button>
+
+        <div class="basketball">
+
+            <div class="ball-line line-one"></div>
+            <div class="ball-line line-two"></div>
+            <div class="ball-line line-three"></div>
+            <div class="ball-line line-four"></div>
+
+        </div>
+
+    </div>
+
+    <div class="instruction" id="instruction">
+        PRESIONA EL SOBRE PARA ABRIR
+    </div>
+
+</section>
+
+<!-- MÚSICA -->
+
+<audio id="music" preload="auto"></audio>
+
+<!-- CONTROL DE MÚSICA -->
+
+<button id="musicControl" class="music-control" aria-label="Pausar música">
+
+    <div class="music-bars">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <span id="musicIcon">Ⅱ</span>
+    <span id="musicText">PAUSAR MÚSICA</span>
+
+</button>
+
+<!-- GIF -->
+
+<div class="gif-container" id="gifContainer">
+    <img id="gif" alt="Animación de Shaq">
+</div>
+
+<!-- BALÓN DE TRANSICIÓN -->
+
+<div class="transition-ball" id="transitionBall"></div>
+
+<!-- =====================================
+     INVITACIÓN FINAL
+===================================== -->
+
+<section class="invitation" id="invitation">
+
+    <div class="court-lines"></div>
+
+    <div class="particles" aria-hidden="true">
+        <span class="particle"></span>
+        <span class="particle"></span>
+        <span class="particle"></span>
+        <span class="particle"></span>
+        <span class="particle"></span>
+        <span class="particle"></span>
+        <span class="particle"></span>
+        <span class="particle"></span>
+    </div>
+
+    <div class="invitation-card">
+
+        <div class="gold-line"></div>
+
+        <!-- MARCADOR -->
+
+        <div class="scoreboard">
+
+            <div class="score-team">
+                GOLDEN<br>STATE
+            </div>
+
+            <div class="score-number">20</div>
+
+            <div class="score-vs">VS</div>
+
+            <div class="score-number">JP</div>
+
+            <div class="score-team">
+                ALL<br>STAR
+            </div>
+
+        </div>
+
+        <div class="score-status">
+            <span class="status-light"></span>
+            GAME DAY · PARTIDO ESPECIAL
+        </div>
+
+        <div class="nba-label">
+            ALL STAR NIGHT · 2026
+        </div>
+
+        <div class="eyebrow">
+            ESTÁS CONVOCADO A UN DÍA ESPECIAL
+        </div>
+
+        <div class="monogram">
+            JP · 20's
+        </div>
+
+        <h1>¡Llegó el gran partido!</h1>
+
+        <p class="subtitle">
+            <strong>
+                La cancha está lista, la celebración está por comenzar
+                y quiero que formes parte de este gran día.
+                <br>
+                ¡Celebremos juntos mis 20 años!
+            </strong>
+        </p>
+
+        <!-- CAMISETAS -->
+
+        <div class="players-title">
+            ✦ LEYENDAS DE LA CANCHA ✦
+        </div>
+
+        <div class="players">
+
+            <!-- STEPHEN CURRY -->
+
+            <div class="player">
+
+                <div class="jersey-wrap">
+
+                    <svg class="jersey-svg jersey-curry"
+                         viewBox="0 0 300 360"
+                         role="img"
+                         aria-label="Camisola azul de Stephen Curry número 30">
+
+                        <defs>
+
+                            <linearGradient id="curryFabric" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0" stop-color="#2459a5"/>
+                                <stop offset=".48" stop-color="#123d80"/>
+                                <stop offset="1" stop-color="#092754"/>
+                            </linearGradient>
+
+                            <pattern id="curryMesh" width="5" height="5" patternUnits="userSpaceOnUse">
+                                <path d="M0 0V5" stroke="#ffffff" stroke-opacity=".09" stroke-width=".7"/>
+                            </pattern>
+
+                            <clipPath id="curryClip">
+                                <path d="
+                                    M83 24
+                                    L116 24
+                                    Q150 53 184 24
+                                    L217 24
+                                    L279 83
+                                    L248 126
+                                    L222 105
+                                    L222 342
+                                    Q150 355 78 342
+                                    L78 105
+                                    L52 126
+                                    L21 83 Z"/>
+                            </clipPath>
+
+                        </defs>
+
+                        <path d="
+                            M83 24
+                            L116 24
+                            Q150 53 184 24
+                            L217 24
+                            L279 83
+                            L248 126
+                            L222 105
+                            L222 342
+                            Q150 355 78 342
+                            L78 105
+                            L52 126
+                            L21 83 Z"
+                            fill="url(#curryFabric)"
+                            stroke="#f4f4f4"
+                            stroke-width="5"
+                            stroke-linejoin="round"/>
+
+                        <g clip-path="url(#curryClip)">
+
+                            <rect x="0" y="0" width="300" height="360" fill="url(#curryMesh)"/>
+
+                            <path d="M20 82 L52 126 L70 114 L39 72 Z M280 82 L248 126 L230 114 L261 72 Z"
+                                  fill="#f4f4f4"/>
+
+                            <path d="M20 82 L52 126 L57 119 L29 78 Z M280 82 L248 126 L243 119 L271 78 Z"
+                                  fill="#e5b83f"/>
+
+                            <path d="M78 105 L78 342 M222 105 L222 342"
+                                  stroke="#f4f4f4" stroke-width="8"/>
+
+                            <path d="M86 108 L86 340 M214 108 L214 340"
+                                  stroke="#e5b83f" stroke-width="3"/>
+
+                            <path d="M116 25 Q150 61 184 25"
+                                  fill="none" stroke="#f4f4f4" stroke-width="8"/>
+
+                            <path d="M121 27 Q150 57 179 27"
+                                  fill="none" stroke="#e5b83f" stroke-width="3"/>
+
+                            <path d="M84 330 Q150 343 216 330"
+                                  fill="none" stroke="#e5b83f" stroke-width="3"/>
+
+                            <text x="150" y="132"
+                                  text-anchor="middle"
+                                  fill="#f8f8f8"
+                                  font-family="Arial, sans-serif"
+                                  font-size="25"
+                                  font-weight="900"
+                                  letter-spacing="3">CURRY</text>
+
+                            <text x="150" y="259"
+                                  text-anchor="middle"
+                                  fill="#f6c94e"
+                                  stroke="#092754"
+                                  stroke-width="2"
+                                  paint-order="stroke"
+                                  font-family="Arial, sans-serif"
+                                  font-size="90"
+                                  font-weight="900">30</text>
+
+                            <text x="150" y="292"
+                                  text-anchor="middle"
+                                  fill="#f4f4f4"
+                                  font-family="Arial, sans-serif"
+                                  font-size="10"
+                                  letter-spacing="2">GOLDEN STATE</text>
+
+                        </g>
+
+                        <path d="M83 24 L116 24 Q150 53 184 24 L217 24"
+                              fill="none" stroke="#f5f5f5" stroke-width="4"/>
+
+                        <path d="M78 342 Q150 355 222 342"
+                              fill="none" stroke="#e5b83f" stroke-width="3"/>
+
+                    </svg>
+
+                </div>
+
+                <div class="player-name">STEPHEN CURRY</div>
+                <div class="player-team">GOLDEN STATE WARRIORS</div>
+
+            </div>
+
+            <!-- SHAQUILLE O'NEAL -->
+
+            <div class="player">
+
+                <div class="jersey-wrap">
+
+                    <svg class="jersey-svg jersey-shaq"
+                         viewBox="0 0 300 360"
+                         role="img"
+                         aria-label="Camisola dorada de Shaquille O'Neal número 34">
+
+                        <defs>
+
+                            <linearGradient id="lakersFabric" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0" stop-color="#ffdc69"/>
+                                <stop offset=".5" stop-color="#fdb927"/>
+                                <stop offset="1" stop-color="#d9900b"/>
+                            </linearGradient>
+
+                            <pattern id="lakersMesh" width="5" height="5" patternUnits="userSpaceOnUse">
+                                <path d="M0 0V5" stroke="#ffffff" stroke-opacity=".16" stroke-width=".7"/>
+                            </pattern>
+
+                            <clipPath id="lakersClip">
+                                <path d="
+                                    M83 24
+                                    L116 24
+                                    Q150 53 184 24
+                                    L217 24
+                                    L279 83
+                                    L248 126
+                                    L222 105
+                                    L222 342
+                                    Q150 355 78 342
+                                    L78 105
+                                    L52 126
+                                    L21 83 Z"/>
+                            </clipPath>
+
+                        </defs>
+
+                        <path d="
+                            M83 24
+                            L116 24
+                            Q150 53 184 24
+                            L217 24
+                            L279 83
+                            L248 126
+                            L222 105
+                            L222 342
+                            Q150 355 78 342
+                            L78 105
+                            L52 126
+                            L21 83 Z"
+                            fill="url(#lakersFabric)"
+                            stroke="#552583"
+                            stroke-width="6"
+                            stroke-linejoin="round"/>
+
+                        <g clip-path="url(#lakersClip)">
+
+                            <rect x="0" y="0" width="300" height="360" fill="url(#lakersMesh)"/>
+
+                            <path d="M20 82 L52 126 L70 114 L39 72 Z M280 82 L248 126 L230 114 L261 72 Z"
+                                  fill="#552583"/>
+
+                            <path d="M78 105 L78 342 M222 105 L222 342"
+                                  stroke="#552583" stroke-width="9"/>
+
+                            <path d="M86 108 L86 340 M214 108 L214 340"
+                                  stroke="#ffffff" stroke-width="3"/>
+
+                            <path d="M116 25 Q150 61 184 25"
+                                  fill="none" stroke="#552583" stroke-width="9"/>
+
+                            <path d="M121 27 Q150 57 179 27"
+                                  fill="none" stroke="#ffffff" stroke-width="3"/>
+
+                            <path d="M84 330 Q150 343 216 330"
+                                  fill="none" stroke="#552583" stroke-width="4"/>
+
+                            <text x="150" y="132"
+                                  text-anchor="middle"
+                                  fill="#552583"
+                                  font-family="Arial, sans-serif"
+                                  font-size="25"
+                                  font-weight="900"
+                                  letter-spacing="3">O'NEAL</text>
+
+                            <text x="150" y="259"
+                                  text-anchor="middle"
+                                  fill="#552583"
+                                  stroke="#ffffff"
+                                  stroke-width="3"
+                                  paint-order="stroke"
+                                  font-family="Arial, sans-serif"
+                                  font-size="90"
+                                  font-weight="900">34</text>
+
+                            <text x="150" y="292"
+                                  text-anchor="middle"
+                                  fill="#552583"
+                                  font-family="Arial, sans-serif"
+                                  font-size="10"
+                                  letter-spacing="2">LOS ANGELES</text>
+
+                        </g>
+
+                        <path d="M83 24 L116 24 Q150 53 184 24 L217 24"
+                              fill="none" stroke="#552583" stroke-width="5"/>
+
+                        <path d="M78 342 Q150 355 222 342"
+                              fill="none" stroke="#ffffff" stroke-width="3"/>
+
+                    </svg>
+
+                </div>
+
+                <div class="player-name">SHAQUILLE O'NEAL</div>
+                <div class="player-team">LOS ANGELES LAKERS</div>
+
+            </div>
+
+        </div>
+
+        <div class="basketball-message">
+            "EL MEJOR EQUIPO ES EL EQUIPO QUE CELEBRA JUNTOS"
+        </div>
+
+        <!-- DATOS DEL EVENTO -->
+
+        <div class="details">
+
+            <div class="detail">
+                <div class="detail-icon">🏀</div>
+                <div class="detail-label">FECHA DEL PARTIDO</div>
+                <div class="detail-value">
+                    Domingo<br>
+                    27 de diciembre de 2026
+                </div>
+            </div>
+
+            <div class="detail">
+                <div class="detail-icon">⏰</div>
+                <div class="detail-label">HORA DE INICIO</div>
+                <div class="detail-value">
+                    1:00 PM
+                </div>
+            </div>
+
+            <div class="detail">
+                <div class="detail-icon">📍</div>
+                <div class="detail-label">LUGAR DEL ENCUENTRO</div>
+                <div class="detail-value">
+                    En la casa de los abuelitos
+                </div>
+            </div>
+
+        </div>
+
+        <!-- UBICACIÓN -->
+
+        <div class="buttons">
+
+            <a id="mapsLink" target="_blank" rel="noopener">
+                📍 GOOGLE MAPS
+            </a>
+
+            <a id="wazeLink" target="_blank" rel="noopener">
+                🚗 CÓMO LLEGAR
+            </a>
+
+        </div>
+
+        <div class="closing">
+            ¡No te quedes en la banca!
+        </div>
+
+        <div class="footer-text">
+            JP · 20 AÑOS · QUE COMIENCE EL JUEGO
+        </div>
+
+        <div class="gold-line"></div>
+
+    </div>
+
+</section>
+
+<!-- =====================================
+     JAVASCRIPT
+===================================== -->
+
+<script>
+
+// =====================================
+// CONFIGURACIÓN
+// =====================================
+
+const CANCION = "Lil' Bow Wow - Basketball (feat. Fundisha, Jermaine Dupri & Fabolous) (Radio Disney Version).mp3";
+
+const GIF_INTRO = "shaq.gif";
+
+const DURACION_GIF = 5000;
+
+const LINK_GOOGLE_MAPS = "https://maps.app.goo.gl/2xtbCqj5GsAWUAjy7";
+
+const LINK_WAZE = "https://ul.waze.com/ul?venue_id=176619666.1765934518.13219813&overview=yes&utm_campaign=live_map&utm_source=waze_website&utm_medium=lm_share_location";
+
+
+// =====================================
+// ELEMENTOS
+// =====================================
+
+const envelope = document.getElementById("envelope");
+const intro = document.getElementById("intro");
+const instruction = document.getElementById("instruction");
+
+const music = document.getElementById("music");
+const gif = document.getElementById("gif");
+const gifContainer = document.getElementById("gifContainer");
+
+const invitation = document.getElementById("invitation");
+
+const musicControl = document.getElementById("musicControl");
+const musicIcon = document.getElementById("musicIcon");
+const musicText = document.getElementById("musicText");
+
+const transitionBall = document.getElementById("transitionBall");
+
+
+// =====================================
+// CARGAR ARCHIVOS
+// =====================================
+
+music.src = CANCION;
+gif.src = GIF_INTRO;
+
+
+// =====================================
+// ENLACES
+// =====================================
+
+document.getElementById("mapsLink").href = LINK_GOOGLE_MAPS;
+document.getElementById("wazeLink").href = LINK_WAZE;
+
+
+// =====================================
+// CONTROL DE MÚSICA
+// =====================================
+
+function actualizarBotonMusica() {
+
+    const reproduciendo = !music.paused;
+
+    musicControl.classList.toggle("playing", reproduciendo);
+
+    if (reproduciendo) {
+
+        musicIcon.textContent = "Ⅱ";
+        musicText.textContent = "PAUSAR MÚSICA";
+        musicControl.setAttribute("aria-label", "Pausar música");
+
+    } else {
+
+        musicIcon.textContent = "▶";
+        musicText.textContent = "REPRODUCIR MÚSICA";
+        musicControl.setAttribute("aria-label", "Reanudar música");
+
+    }
+
+}
+
+musicControl.addEventListener("click", async function () {
+
+    if (music.paused) {
+
+        try {
+            await music.play();
+        } catch (error) {
+            console.error("No se pudo reanudar la música:", error);
+        }
+
+    } else {
+
+        music.pause();
+
+    }
+
+    actualizarBotonMusica();
+
+});
+
+music.addEventListener("play", actualizarBotonMusica);
+music.addEventListener("pause", actualizarBotonMusica);
+
+
+// =====================================
+// PRESENTACIÓN DE LA INVITACIÓN
+// =====================================
+
+function mostrarInvitacion() {
+
+    gifContainer.style.display = "none";
+    intro.style.display = "none";
+
+    invitation.style.display = "flex";
+
+    // Balón animado durante la transición.
+
+    transitionBall.classList.remove("animate");
+
+    void transitionBall.offsetWidth;
+
+    transitionBall.classList.add("animate");
+
+    // Activar las animaciones de la tarjeta.
+
+    requestAnimationFrame(function () {
+        invitation.classList.add("show");
+    });
+
+}
+
+
+// =====================================
+// ABRIR SOBRE
+// =====================================
+
+let iniciado = false;
+
+envelope.addEventListener("click", async function () {
+
+    if (iniciado) return;
+
+    iniciado = true;
+
+    musicControl.style.display = "flex";
+
+    envelope.classList.add("opened");
+
+    instruction.style.display = "none";
+
+    // Iniciar música.
+
+    try {
+
+        await music.play();
+
+    } catch (error) {
+
+        console.error("No se pudo reproducir la canción:", error);
+
+    }
+
+    // Mostrar GIF.
+
+    setTimeout(function () {
+
+        gifContainer.style.display = "flex";
+        intro.style.opacity = "0";
+
+        // Finalizar GIF y mostrar presentación.
+
+        setTimeout(function () {
+
+            mostrarInvitacion();
+
+        }, DURACION_GIF);
+
+    }, 1000);
+
+});
+
+</script>
+
+</body>
+</html>
