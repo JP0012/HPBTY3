@@ -1736,7 +1736,7 @@ h1 {
             </a>
 
             <a id="wazeLink" target="_blank" rel="noopener">
-                🚗 CÓMO LLEGAR
+                🚗 WAZE
             </a>
 
         </div>
@@ -1806,11 +1806,36 @@ gif.src = GIF_INTRO;
 
 
 // =====================================
-// ENLACES
+// ENLACES Y PAUSA AUTOMÁTICA
 // =====================================
 
-document.getElementById("mapsLink").href = LINK_GOOGLE_MAPS;
-document.getElementById("wazeLink").href = LINK_WAZE;
+const mapsLink = document.getElementById("mapsLink");
+const wazeLink = document.getElementById("wazeLink");
+
+// Configurar destinos.
+mapsLink.href = LINK_GOOGLE_MAPS;
+wazeLink.href = LINK_WAZE;
+
+// Pausar música al salir hacia una aplicación de navegación.
+function pausarMusicaParaNavegacion() {
+
+    if (!music.paused) {
+        music.pause();
+    }
+
+    actualizarBotonMusica();
+
+}
+
+// Google Maps.
+mapsLink.addEventListener("click", function () {
+    pausarMusicaParaNavegacion();
+});
+
+// Waze.
+wazeLink.addEventListener("click", function () {
+    pausarMusicaParaNavegacion();
+});
 
 
 // =====================================
