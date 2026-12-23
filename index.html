@@ -85,8 +85,6 @@ button {
         0 0 0 120px #d8b45b05;
 }
 
-/* Luces del estadio */
-
 .stadium-light {
     position: fixed;
     width: 240px;
@@ -227,7 +225,7 @@ button {
 }
 
 /* =====================================
-   BALÓN
+   BALÓN INICIAL
 ===================================== */
 
 .basketball {
@@ -404,6 +402,7 @@ button {
 
 /* =====================================
    TRANSICIÓN DEL BALÓN
+   AHORA CON CUATRO LÍNEAS
 ===================================== */
 
 .transition-ball {
@@ -416,32 +415,63 @@ button {
     border-radius: 50%;
     opacity: 0;
     pointer-events: none;
-    background: radial-gradient(circle at 30% 25%, #f5d984, #bd9130 60%, #614516);
+    overflow: hidden;
+
+    background: radial-gradient(
+        circle at 30% 25%,
+        #f5d984,
+        #bd9130 55%,
+        #614516
+    );
+
     border: 3px solid #17100a;
-    box-shadow: 0 0 25px #e9bd5966;
+
+    box-shadow:
+        inset -6px -8px 10px #0009,
+        inset 4px 4px 8px #fff4,
+        0 0 25px #e9bd5966;
 }
 
-.transition-ball::before,
-.transition-ball::after {
-    content: "";
+/* Líneas del balón de transición */
+
+.transition-ball .ball-line {
     position: absolute;
     background: #21170b;
 }
 
-.transition-ball::before {
+.transition-ball .line-one {
     width: 100%;
-    height: 4px;
+    height: 3px;
     top: 48%;
     left: 0;
-    transform: rotate(45deg);
+    transform: rotate(-45deg);
 }
 
-.transition-ball::after {
-    width: 4px;
-    height: 100%;
-    top: 0;
-    left: 48%;
+.transition-ball .line-two {
+    height: 120%;
+    width: 3px;
+    left: 47%;
+    top: -10%;
+    transform: rotate(-90deg);
 }
+
+.transition-ball .line-three {
+    width: 120%;
+    height: 3px;
+    top: 48%;
+    left: -10%;
+    transform: rotate(90deg);
+}
+
+.transition-ball .line-four {
+    width: 120%;
+    height: 3px;
+    top: 48%;
+    left: -10%;
+    transform: rotate(-135deg);
+}
+
+/* Animación del balón */
 
 .transition-ball.animate {
     animation: ballShot 1.2s cubic-bezier(.3, .1, .6, 1) forwards;
@@ -452,10 +482,15 @@ button {
         opacity: 0;
         transform: translateX(0) translateY(0) rotate(0) scale(.5);
     }
-    15% { opacity: 1; }
+
+    15% {
+        opacity: 1;
+    }
+
     50% {
         transform: translateX(55vw) translateY(-100px) rotate(360deg) scale(1.2);
     }
+
     100% {
         opacity: 0;
         transform: translateX(115vw) translateY(80px) rotate(800deg) scale(.5);
@@ -480,8 +515,6 @@ button {
     opacity: 0;
     transition: opacity 1.5s ease;
 }
-
-/* Cancha decorativa */
 
 .court-lines {
     position: absolute;
@@ -1254,9 +1287,7 @@ h1 {
 <div class="stadium-light light-left"></div>
 <div class="stadium-light light-right"></div>
 
-<!-- =====================================
-     PANTALLA INICIAL
-===================================== -->
+<!-- PANTALLA INICIAL -->
 
 <section class="intro" id="intro">
 
@@ -1322,13 +1353,18 @@ h1 {
     <img id="gif" alt="Animación de Shaq">
 </div>
 
-<!-- BALÓN DE TRANSICIÓN -->
+<!-- BALÓN DE TRANSICIÓN: CUATRO LÍNEAS -->
 
-<div class="transition-ball" id="transitionBall"></div>
+<div class="transition-ball" id="transitionBall">
 
-<!-- =====================================
-     INVITACIÓN FINAL
-===================================== -->
+    <span class="ball-line line-one"></span>
+    <span class="ball-line line-two"></span>
+    <span class="ball-line line-three"></span>
+    <span class="ball-line line-four"></span>
+
+</div>
+
+<!-- INVITACIÓN FINAL -->
 
 <section class="invitation" id="invitation">
 
@@ -1838,7 +1874,7 @@ function mostrarInvitacion() {
 
     invitation.style.display = "flex";
 
-    // Balón animado durante la transición.
+    // Reiniciar la animación del balón.
 
     transitionBall.classList.remove("animate");
 
